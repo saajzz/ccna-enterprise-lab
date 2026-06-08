@@ -1,0 +1,121 @@
+R2#show run
+Building configuration...
+
+Current configuration : 1635 bytes
+!
+version 15.1
+no service timestamps log datetime msec
+no service timestamps debug datetime msec
+no service password-encryption
+!
+hostname R2
+!
+!
+!
+!
+!
+!
+!
+!
+no ip cef
+no ipv6 cef
+!
+!
+!
+!
+license udi pid CISCO2911/K9 sn FTX1524LL2M-
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+spanning-tree mode pvst
+!
+!
+!
+!
+!
+!
+interface GigabitEthernet0/0
+ no ip address
+ duplex auto
+ speed auto
+!
+interface GigabitEthernet0/0.10
+ encapsulation dot1Q 10
+ ip address 172.16.110.1 255.255.255.0
+ ip helper-address 172.16.30.10
+ ip nat inside
+!
+interface GigabitEthernet0/0.20
+ encapsulation dot1Q 20
+ ip address 172.16.120.1 255.255.255.0
+ ip helper-address 172.16.30.10
+ ip nat inside
+!
+interface GigabitEthernet0/1
+ no ip address
+ duplex auto
+ speed auto
+ shutdown
+!
+interface GigabitEthernet0/2
+ no ip address
+ duplex auto
+ speed auto
+ shutdown
+!
+interface Serial0/0/0
+ ip address 10.0.0.5 255.255.255.252
+ ip nat outside
+ clock rate 64000
+!
+interface Serial0/0/1
+ no ip address
+ clock rate 2000000
+ shutdown
+!
+interface Vlan1
+ no ip address
+ shutdown
+!
+router ospf 1
+ log-adjacency-changes
+ network 172.16.110.0 0.0.0.255 area 10
+ network 172.16.120.0 0.0.0.255 area 10
+ network 10.0.0.4 0.0.0.3 area 0
+!
+ip nat inside source list NAT-TRAFFIC interface Serial0/0/0 overload
+ip classless
+!
+ip flow-export version 9
+!
+!
+access-list 1 permit 172.16.110.0 0.0.0.255
+access-list 1 permit 172.16.120.0 0.0.0.255
+ip access-list extended NAT-TRAFFIC
+ deny udp any host 172.16.30.10 eq bootps
+ deny udp any host 172.16.30.10 eq bootpc
+ permit ip 172.16.110.0 0.0.0.255 any
+ permit ip 172.16.120.0 0.0.0.255 any
+!
+!
+!
+!
+!
+line con 0
+!
+line aux 0
+!
+line vty 0 4
+ login
+!
+!
+!
+end
