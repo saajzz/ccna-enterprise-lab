@@ -9,7 +9,7 @@ Covers HQ, Branch A, and Branch B connected via a central ISP — spanning OSPF 
 
 ## Topology
 
-![Network Topology](topology.png)
+![Network Topology](Topology.png)
 
 ---
 
@@ -159,5 +159,6 @@ ccna-enterprise-lab/
 
 CCNA Certified · Final Year BE Cybersecurity · SRM Valliammai Engineering College  
 
-[LinkedIn] https://www.linkedin.com/in/mohamed-saajith-6544ab145/ 
+[LinkedIn] https://www.linkedin.com/in/mohamed-saajith-6544ab145/
+
 [GitHub] https://github.com/saajzz
